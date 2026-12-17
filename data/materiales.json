@@ -1,0 +1,35 @@
+[
+    {
+        "sku": "MAT-0001",
+        "category": "Materia prima",
+        "name": "azucar",
+        "entryDate": "2026-12-16",
+        "producerCost": 500,
+        "quantity": 25,
+        "unit": "kg",
+        "stocks": [],
+        "id": "bd9ee59e12e1"
+    },
+    {
+        "sku": "MAT-0002",
+        "category": "Materia prima",
+        "name": "TE NEGRO",
+        "entryDate": "2026-12-16",
+        "producerCost": 250,
+        "quantity": 1,
+        "unit": "kg",
+        "stocks": [],
+        "id": "4be8b4ed4ddb"
+    },
+    {
+        "sku": "AGU-0001",
+        "category": "Agua",
+        "name": "Agua Ciel",
+        "entryDate": "2026-12-16",
+        "producerCost": 56,
+        "quantity": 20,
+        "unit": "L",
+        "stocks": [],
+        "id": "2428dac5dd18"
+    }
+]

@@ -1,0 +1,40 @@
+[
+    {
+        "id": "c73fe345b090",
+        "name": "té negro dulce",
+        "description": "té negro dulce para alimentar la kombucha.",
+        "outputQty": 0,
+        "outputUnit": "pieza",
+        "productionQty": 51,
+        "errorPct": 0,
+        "salePrice": 0,
+        "operatingPct": 0,
+        "instructions": "",
+        "lines": [
+            {
+                "materialId": "bd9ee59e12e1",
+                "sku": "MAT-0001",
+                "name": "azucar",
+                "standardQty": 85,
+                "productionQty": 1,
+                "unit": "kg"
+            },
+            {
+                "materialId": "4be8b4ed4ddb",
+                "sku": "MAT-0002",
+                "name": "TE NEGRO",
+                "standardQty": 10,
+                "productionQty": 1,
+                "unit": "kg"
+            },
+            {
+                "materialId": "2428dac5dd18",
+                "sku": "AGU-0001",
+                "name": "Agua Ciel",
+                "standardQty": 1,
+                "productionQty": 1,
+                "unit": "L"
+            }
+        ]
+    }
+]
