@@ -6,6 +6,29 @@ const money = value => new Intl.NumberFormat('es-MX', { style: 'currency', curre
 const id = () => crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
 function loadState(){ try { return {...initialState, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')}; } catch { return {...initialState}; } }
 function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
+function exportData(){
+  const payload = { project: 'LOTE1', version: 1, exportedAt: new Date().toISOString(), data: state };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'LOTE1-database.json';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+function importData(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const payload = JSON.parse(reader.result);
+      if (payload.project !== 'LOTE1' || !payload.data || !Array.isArray(payload.data.materials) || !Array.isArray(payload.data.products)) throw new Error('invalid');
+      state = {...initialState, ...payload.data};
+      save();
+      alert('Datos de LOTE1 importados correctamente.');
+    } catch { alert('El archivo no es una base de datos válida de LOTE1.'); }
+  };
+  reader.readAsText(file);
+}
 function selectedProduct(){ return state.products.find(product => product.id === state.selectedProductId) || null; }
 function productTotal(product){ return (product?.lines || []).reduce((sum,line) => sum + line.quantity * line.unitCost, 0); }
 const routes = { stock: 'stock', almacen: 'almacen', costos: 'costos' };
@@ -53,10 +76,12 @@ document.querySelector('#materialForm').addEventListener('submit', event => { ev
 document.querySelector('#productForm').addEventListener('submit', event => { event.preventDefault(); const name = document.querySelector('#productName').value.trim(); if (!name) return; const product = {id:id(), name, lines:[]}; state.products.push(product); state.selectedProductId = product.id; event.target.reset(); save(); });
 document.querySelector('#lineForm').addEventListener('submit', event => { event.preventDefault(); const product = selectedProduct(); const material = state.materials.find(item => item.id === document.querySelector('#lineMaterial').value); const quantity = Number(document.querySelector('#lineQuantity').value); if (!product || !material || quantity <= 0) return; product.lines.push({materialId:material.id, name:material.name, unit:material.unit, unitCost:material.cost, quantity}); document.querySelector('#lineQuantity').value = 1; save(); });
 document.addEventListener('click', event => { const link = event.target.closest('[data-view]'); if (link) setView(link.dataset.view);
+  if (event.target.id === 'exportData') exportData();
   const deleteMaterial = event.target.closest('[data-delete-material]'); if (deleteMaterial) { const materialId = deleteMaterial.dataset.deleteMaterial; state.materials = state.materials.filter(material => material.id !== materialId); state.products.forEach(product => product.lines = product.lines.filter(line => line.materialId !== materialId)); save(); }
   const deleteLine = event.target.closest('[data-delete-line]'); if (deleteLine) { const product = selectedProduct(); product.lines.splice(Number(deleteLine.dataset.deleteLine), 1); save(); }
   if (event.target.id === 'clearData' && confirm('¿Eliminar todos los materiales y productos guardados?')) { state = {...initialState}; save(); }
 });
+document.querySelector('#importData').addEventListener('change', event => { if (event.target.files[0]) importData(event.target.files[0]); event.target.value = ''; });
 document.querySelector('#productSelect').addEventListener('change', event => { state.selectedProductId = event.target.value || null; save(); });
 window.addEventListener('hashchange', () => setView(location.hash.slice(1), false));
 render();

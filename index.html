@@ -23,7 +23,12 @@
         <h1 id="pageTitle">Almacén</h1>
         <p id="pageSubtitle" class="subtitle">Captura ingredientes, unidad y costo de compra.</p>
       </div>
-      <button id="clearData" class="button button-light" type="button">Restablecer datos</button>
+      <div class="hero-actions">
+        <button id="exportData" class="button button-light" type="button">Exportar datos</button>
+        <label class="button button-light" for="importData">Importar datos</label>
+        <input id="importData" type="file" accept="application/json,.json" hidden />
+        <button id="clearData" class="button button-light" type="button">Restablecer datos</button>
+      </div>
     </header>
 
     <section class="stats" aria-label="Resumen">
